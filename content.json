@@ -1,0 +1,138 @@
+{
+  "cast": [
+    {
+      "name": "なつみ",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-66096041/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "みう",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-62591453/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "モカ",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-70073551/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "れいこ",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-67323610/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "りり",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-63753065/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "ゆな",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-64492035/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "つむぎ",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-66792190/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "あゆむ",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-64794779/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "かれん",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-64023144/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    },
+    {
+      "name": "ひめの",
+      "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-65066050/",
+      "note": "最新の在籍写真はシティヘブンのプロフィールでご覧いただけます。"
+    }
+  ],
+  "schedule": {
+    "checkedAt": "2026-12-14T17:07:40+09:00",
+    "days": [
+      {
+        "date": "2026-12-14",
+        "shifts": [
+          {
+            "name": "なつみ",
+            "time": "17:00〜翌1:00",
+            "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-66096041/"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "shifts": [
+          {
+            "name": "なつみ",
+            "time": "17:00〜翌1:00",
+            "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-66096041/"
+          },
+          {
+            "name": "みう",
+            "time": "17:00〜22:00",
+            "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-62591453/"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "shifts": [
+          {
+            "name": "なつみ",
+            "time": "17:00〜翌1:00",
+            "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-66096041/"
+          },
+          {
+            "name": "みう",
+            "time": "17:00〜22:00",
+            "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-62591453/"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "shifts": []
+      },
+      {
+        "date": "2026-12-18",
+        "shifts": []
+      },
+      {
+        "date": "2026-12-19",
+        "shifts": []
+      },
+      {
+        "date": "2026-12-20",
+        "shifts": []
+      }
+    ]
+  },
+  "diary": {
+    "checkedAt": "2026-12-14T17:07:40+09:00",
+    "entries": [
+      {
+        "name": "なつみ",
+        "title": "\\開始❤️/",
+        "datetime": "2026-12-14T17:01:00+09:00",
+        "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-66096041/diary/pd-872369866/"
+      },
+      {
+        "name": "モカ",
+        "title": "ちょっぴり緊張🫶🏻🤍",
+        "datetime": "2026-12-14T16:05:00+09:00",
+        "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-70073551/diary/pd-872383834/"
+      },
+      {
+        "name": "モカ",
+        "title": "はじめまして🙂",
+        "datetime": "2026-12-14T15:06:00+09:00",
+        "href": "https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-70073551/diary/pd-872373884/"
+      }
+    ]
+  }
+}
