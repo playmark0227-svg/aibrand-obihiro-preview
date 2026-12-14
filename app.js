@@ -1,12 +1,7 @@
 const heavenShop = new URL('https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/');
-const heavenRoster = new URL('girllist/', heavenShop).href;
 const tokyoDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' });
-const tokyoTimestamp = new Intl.DateTimeFormat('ja-JP', {
-  timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-});
 const weekday = new Intl.DateTimeFormat('ja-JP', { timeZone: 'UTC', weekday: 'short' });
-const monthDay = new Intl.DateTimeFormat('ja-JP', {
+const tokyoTimestamp = new Intl.DateTimeFormat('ja-JP', {
   timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
 
@@ -15,14 +10,8 @@ const scheduleResults = document.querySelector('#schedule-results');
 const scheduleNote = document.querySelector('#schedule-note');
 const castGrid = document.querySelector('#cast-grid');
 const castMore = document.querySelector('#cast-more');
-const castDialog = document.querySelector('#cast-detail');
-const profileBody = castDialog.querySelector('[data-profile-body]');
-const dialogClose = castDialog.querySelector('[data-dialog-close]');
 const diaryGrid = document.querySelector('#diary-grid');
 const diaryNote = document.querySelector('#diary-note');
-const menuToggle = document.querySelector('#menu-toggle');
-const siteMenu = document.querySelector('#site-menu');
-document.body.classList.add('has-js');
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -74,6 +63,7 @@ function renderSchedule(schedule) {
   const days = Array.isArray(schedule?.days) ? schedule.days : [];
   const today = new Date(`${tokyoDate.format(new Date())}T00:00:00Z`);
   const buttons = [];
+  scheduleNote.textContent = checkedAt ? `${tokyoTimestamp.format(checkedAt)} 確認` : '';
 
   function selectDay(dateKey) {
     for (const button of buttons) {
@@ -82,18 +72,14 @@ function renderSchedule(schedule) {
     const checkedToday = checkedAt && tokyoDate.format(checkedAt) === tokyoDate.format(new Date());
     const day = days.find((entry) => entry?.date === dateKey);
 
-    scheduleNote.textContent = checkedAt
-      ? `シティヘブン確認 ${tokyoTimestamp.format(checkedAt)} ／ 日本時間`
-      : '';
-
     if (!checkedToday || !Array.isArray(day?.shifts)) {
-      empty(scheduleResults, 'この日の最新の出勤予定は、シティヘブンでご確認いただけます。');
+      empty(scheduleResults, '最新の予定はシティヘブンの出勤表をご覧ください。');
       return;
     }
 
     const shifts = day.shifts.filter((shift) => shift?.name && shift?.time);
     if (!shifts.length) {
-      empty(scheduleResults, '確認時点で、この日の出勤予定の掲載はありませんでした。');
+      empty(scheduleResults, '確認時点で出勤予定の掲載はありません。');
       return;
     }
 
@@ -129,84 +115,39 @@ function renderSchedule(schedule) {
   selectDay(buttons[0].dataset.date);
 }
 
-function profilePhoto(profile, className) {
-  const picture = element('span', className);
-  const image = typeof profile.image === 'string' && /^\.\/assets\/[a-z0-9][a-z0-9_-]*\.(?:webp|png|jpe?g|avif)$/i.test(profile.image);
-  const placeholder = decoration('cast-placeholder', profile.name.slice(0, 1));
-
-  if (image) {
-    const photo = element('img');
-    photo.src = profile.image;
-    photo.alt = '';
-    photo.loading = 'lazy';
-    photo.decoding = 'async';
-    if (typeof profile.imagePosition === 'string' && CSS.supports('object-position', profile.imagePosition)) {
-      photo.style.objectPosition = profile.imagePosition;
-    }
-    photo.addEventListener('error', () => picture.replaceChildren(placeholder), { once: true });
-    picture.append(photo);
-  } else {
-    picture.append(placeholder);
-  }
-
-  return picture;
-}
-
-function showProfile(profile) {
-  const heading = element('h2', 'profile-name', profile.name);
-  heading.id = 'cast-detail-title';
-  castDialog.setAttribute('aria-labelledby', heading.id);
-  const details = [profilePhoto(profile, 'profile-photo'), heading];
-  if (profile.note) details.push(element('p', 'profile-note', profile.note));
-
-  const href = verifiedHeavenLink(profile.href);
-  details.push(externalLink(href || heavenRoster, 'profile-link', href ? 'ヘブンでプロフィールを見る ↗' : 'ヘブンで在籍一覧を見る ↗'));
-  profileBody.replaceChildren(...details);
-  castDialog.showModal();
-  dialogClose.focus();
-}
-
 function renderCast(cast) {
-  const profiles = Array.isArray(cast)
-    ? cast.filter((profile) => typeof profile?.name === 'string' && profile.name.trim())
-    : [];
+  const profiles = Array.isArray(cast) ? cast : [];
+  const rows = profiles.flatMap((profile) => {
+    const href = verifiedHeavenLink(profile?.href);
+    if (!href || typeof profile.name !== 'string' || !profile.name.trim()) return [];
+
+    const row = externalLink(href, 'cast-entry');
+    row.setAttribute('aria-label', `${profile.name}のプロフィール`);
+    row.append(element('span', 'cast-name', profile.name), element('span', 'cast-action', 'プロフィール'));
+    return [row];
+  });
   const visibleCount = 4;
-  if (!profiles.length) {
-    empty(castGrid, '最新の在籍情報はシティヘブンでご確認いただけます。');
+  if (!rows.length) {
+    empty(castGrid, '在籍情報はシティヘブンの一覧をご覧ください。');
     return;
   }
 
-  const cards = profiles.map((profile) => {
-    const card = element('button', 'cast-card');
-    card.type = 'button';
-    card.setAttribute('aria-label', `${profile.name}のプロフィール`);
-    card.setAttribute('aria-haspopup', 'dialog');
-    const caption = element('span', 'cast-caption');
-    caption.append(element('span', 'cast-name', profile.name), decoration('cast-arrow', '↗'));
-    card.append(profilePhoto(profile, 'cast-photo'), caption);
-    card.addEventListener('click', () => showProfile(profile));
-    return card;
-  });
-
-  castGrid.replaceChildren(...cards.slice(0, visibleCount));
-  if (cards.length <= visibleCount) return;
+  castGrid.replaceChildren(...rows.slice(0, visibleCount));
+  const extraRows = rows.slice(visibleCount);
+  if (!extraRows.length) return;
 
   castMore.hidden = false;
-  castMore.setAttribute('aria-expanded', 'false');
-  castMore.setAttribute('aria-controls', 'cast-grid');
-  const label = castMore.querySelector('[data-more-label]') || castMore;
-  const originalLabel = label.textContent.trim();
+  const originalLabel = castMore.textContent;
   castMore.addEventListener('click', () => {
-    const extraCards = cards.slice(visibleCount);
     const expanded = castMore.getAttribute('aria-expanded') === 'true';
     castMore.setAttribute('aria-expanded', String(!expanded));
     if (expanded) {
-      extraCards.forEach((card) => card.remove());
-      label.textContent = originalLabel;
+      extraRows.forEach((row) => row.remove());
+      castMore.textContent = originalLabel;
     } else {
-      castGrid.append(...extraCards);
-      label.textContent = '在籍一覧を閉じる';
-      extraCards[0].focus();
+      castGrid.append(...extraRows);
+      castMore.textContent = '表示を戻す';
+      extraRows[0].focus();
     }
   });
 }
@@ -214,14 +155,14 @@ function renderCast(cast) {
 function renderDiary(diary) {
   const checkedAt = parseDate(diary?.checkedAt);
   const entries = Array.isArray(diary?.entries) ? diary.entries : [];
-  if (checkedAt) diaryNote.textContent = `シティヘブン確認 ${tokyoTimestamp.format(checkedAt)} ／ 日本時間`;
+  diaryNote.textContent = checkedAt ? `${tokyoTimestamp.format(checkedAt)} 確認` : '';
   const cards = entries.flatMap((entry) => {
     const href = verifiedHeavenLink(entry?.href);
     const postedAt = parseDate(entry?.datetime);
     if (!href || !postedAt || !entry.name || !entry.title) return [];
 
     const card = externalLink(href, 'diary-card');
-    const date = element('time', 'diary-date', monthDay.format(postedAt));
+    const date = element('time', 'diary-date', tokyoTimestamp.format(postedAt));
     date.dateTime = postedAt.toISOString();
     card.append(date, element('span', 'diary-title', entry.title),
       element('span', 'diary-author', entry.name), decoration('diary-arrow', '↗'));
@@ -232,30 +173,9 @@ function renderDiary(diary) {
     cards.sort((a, b) => b.postedAt - a.postedAt);
     diaryGrid.replaceChildren(...cards.map(({ card }) => card));
   } else {
-    empty(diaryGrid, '公開中の写メ日記はシティヘブンでご覧いただけます。');
+    empty(diaryGrid, '写メ日記はシティヘブンの一覧をご覧ください。');
   }
 }
-
-function setMenu(open) {
-  menuToggle.setAttribute('aria-expanded', String(open));
-  siteMenu.toggleAttribute('data-open', open);
-}
-
-menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
-siteMenu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-    setMenu(false);
-    menuToggle.focus();
-  }
-});
-window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
-dialogClose.addEventListener('click', () => castDialog.close());
-castDialog.addEventListener('click', (event) => {
-  if (event.target === castDialog) castDialog.close();
-});
 
 try {
   const response = await fetch('./content.json', { cache: 'no-cache' });
