@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#fbf9f6">
+  <meta name="theme-color" content="#20121a">
   <meta name="description" content="アイブランド帯広の出勤予定、在籍キャスト、写メ日記、店舗情報。">
   <title>アイブランド帯広</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,27 +21,47 @@
   </svg>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="masthead" id="top">
-    <div class="masthead-inner wrap">
-      <div class="store-name">
-        <p class="store-type">帯広市のデリバリーヘルス</p>
-        <h1>アイブランド帯広</h1>
-      </div>
-      <div class="store-contact">
-        <p class="store-hours">営業時間 <b>11:00〜翌3:00</b></p>
-        <a class="header-phone" href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon"><use href="#i-phone"/></svg>090-6358-2385</a>
-      </div>
-    </div>
-    <nav id="site-menu" class="site-nav" aria-label="メインメニュー">
-      <div class="wrap nav-inner">
+    <div class="wrap masthead-inner">
+      <nav id="site-menu" class="site-nav" aria-label="メインメニュー">
         <a href="#schedule">出勤予定</a>
         <a href="#cast">在籍キャスト</a>
         <a href="#diary">写メ日記</a>
         <a href="#info">店舗情報</a>
-      </div>
-    </nav>
+      </nav>
+      <a class="header-phone" href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon"><use href="#i-phone"/></svg>090-6358-2385</a>
+    </div>
   </header>
-  <main id="main" class="wrap">
-    <div class="content-layout">
+  <main id="main">
+    <section class="store-intro" aria-labelledby="store-title">
+      <div class="wrap intro-layout">
+        <div class="store-heading">
+          <p class="store-type">帯広市のデリバリーヘルス</p>
+          <h1 id="store-title">アイブランド帯広</h1>
+          <p class="store-hours">営業時間 <b>11:00〜翌3:00</b></p>
+        </div>
+        <div class="entry-actions">
+          <a class="heaven-primary" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">ヘブンで在籍写真を見る <svg class="icon"><use href="#i-external"/></svg></a>
+          <a class="heaven-secondary" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/diarylist/" target="_blank" rel="noopener">写メ日記を見る <svg class="icon"><use href="#i-external"/></svg></a>
+        </div>
+        <figure class="photo-gallery">
+          <div class="gallery-images">
+            <img class="gallery-main" src="./assets/cast-sample-1.webp" alt="現行サイトのキャスト写真 1" fetchpriority="high" decoding="async">
+            <img src="./assets/cast-sample-2.webp" alt="現行サイトのキャスト写真 2" decoding="async">
+            <img src="./assets/cast-sample-3.webp" alt="現行サイトのキャスト写真 3" decoding="async">
+          </div>
+          <figcaption>現行サイトの掲載写真</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap content-layout">
+      <section id="diary" class="section section-diary" aria-labelledby="diary-title">
+        <div class="section-head">
+          <h2 id="diary-title">写メ日記</h2>
+          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/diarylist/" target="_blank" rel="noopener">ヘブンの日記一覧 <svg class="icon"><use href="#i-external"/></svg></a>
+        </div>
+        <div id="diary-grid" class="diary-grid"><p class="empty-message">最新の投稿はヘブンの日記一覧で確認できます。</p></div>
+        <p id="diary-note" class="section-note"></p>
+      </section>
       <section id="schedule" class="section section-schedule" aria-labelledby="schedule-title">
         <div class="section-head">
           <h2 id="schedule-title">出勤予定</h2>
@@ -56,27 +76,11 @@
           <h2 id="cast-title">在籍キャスト</h2>
           <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">ヘブンの在籍一覧 <svg class="icon"><use href="#i-external"/></svg></a>
         </div>
-        <figure class="photo-gallery">
-          <div class="gallery-images">
-            <img src="./assets/cast-sample-1.webp" alt="現行サイトのキャスト写真 1" decoding="async">
-            <img src="./assets/cast-sample-2.webp" alt="現行サイトのキャスト写真 2" decoding="async">
-            <img src="./assets/cast-sample-3.webp" alt="現行サイトのキャスト写真 3" decoding="async">
-          </div>
-          <figcaption>現行サイトの掲載写真</figcaption>
-        </figure>
         <div id="cast-grid" class="cast-grid"><p class="empty-message">各プロフィールはヘブンの在籍一覧から開けます。</p></div>
         <button id="cast-more" type="button" class="cast-more" aria-controls="cast-grid" aria-expanded="false" hidden>残りのキャストを表示</button>
       </section>
-      <section id="diary" class="section section-diary" aria-labelledby="diary-title">
-        <div class="section-head">
-          <h2 id="diary-title">写メ日記</h2>
-          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/diarylist/" target="_blank" rel="noopener">ヘブンの日記一覧 <svg class="icon"><use href="#i-external"/></svg></a>
-        </div>
-        <div id="diary-grid" class="diary-grid"><p class="empty-message">最新の投稿はヘブンの日記一覧で確認できます。</p></div>
-        <p id="diary-note" class="section-note"></p>
-      </section>
     </div>
-    <section id="info" class="section section-info" aria-labelledby="info-title">
+    <section id="info" class="wrap section section-info" aria-labelledby="info-title">
       <div class="section-head">
         <h2 id="info-title">店舗情報</h2>
         <a class="section-link" href="https://aiburando-obihiro.vercel.app/system" target="_blank" rel="noopener">料金表 <svg class="icon"><use href="#i-external"/></svg></a>
@@ -97,6 +101,9 @@
       <div class="footer-links"><a href="https://aiburando-obihiro.vercel.app/terms" target="_blank" rel="noopener">利用規約</a><a href="https://aiburando-obihiro.vercel.app/privacy" target="_blank" rel="noopener">プライバシーポリシー</a><span>デザイン確認用</span></div>
     </div>
   </footer>
-  <a class="mobile-phone" href="tel:09063582385"><svg class="icon"><use href="#i-phone"/></svg><span>電話で問い合わせ</span><strong>090-6358-2385</strong></a>
+  <nav class="mobile-actions" aria-label="写真とお問い合わせ">
+    <a class="mobile-heaven" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">ヘブンで写真を見る <svg class="icon"><use href="#i-external"/></svg></a>
+    <a class="mobile-phone" href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon"><use href="#i-phone"/></svg>電話</a>
+  </nav>
 </body>
 </html>
