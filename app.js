@@ -60,19 +60,26 @@ function empty(container, message) {
 
 function renderSchedule(schedule) {
   const checkedAt = parseDate(schedule?.checkedAt);
-  const days = Array.isArray(schedule?.days) ? schedule.days : [];
-  const today = new Date(`${tokyoDate.format(new Date())}T00:00:00Z`);
-  const buttons = [];
+  const todayKey = tokyoDate.format(new Date());
   scheduleNote.textContent = checkedAt ? `${tokyoTimestamp.format(checkedAt)} 確認` : '';
+
+  if (!checkedAt || tokyoDate.format(checkedAt) !== todayKey) {
+    scheduleDates.replaceChildren();
+    empty(scheduleResults, '最新の出勤時間はシティヘブンでご確認ください。');
+    return;
+  }
+
+  const days = Array.isArray(schedule?.days) ? schedule.days : [];
+  const today = new Date(`${todayKey}T00:00:00Z`);
+  const buttons = [];
 
   function selectDay(dateKey) {
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.date === dateKey));
     }
-    const checkedToday = checkedAt && tokyoDate.format(checkedAt) === tokyoDate.format(new Date());
     const day = days.find((entry) => entry?.date === dateKey);
 
-    if (!checkedToday || !Array.isArray(day?.shifts)) {
+    if (!Array.isArray(day?.shifts)) {
       empty(scheduleResults, '最新の予定はシティヘブンの出勤表をご覧ください。');
       return;
     }
