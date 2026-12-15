@@ -6,7 +6,7 @@
 
 ## 掲載情報
 
-2026年12月15日23:42（日本時間）に確認した在籍名とプロフィールへのリンクを `content.json` に収録しています。写真の表示例3枚には現行サイトの素材を使用しています。最新の在籍写真はシティヘブンの在籍一覧からご覧いただけます。[現行サイトの写真](https://aiburando-obihiro.vercel.app/cast)・[シティヘブンの在籍一覧](https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/)
+2026年12月15日23:42（日本時間）に確認した在籍名とプロフィールへのリンクを `content.json` に収録しています。写真の表示例2枚には現行サイトの素材を使用しています。最新の在籍写真はシティヘブンの在籍一覧からご覧いただけます。[現行サイトの写真](https://aiburando-obihiro.vercel.app/cast)・[シティヘブンの在籍一覧](https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/)
 
 ## シティヘブンの自動連動
 
