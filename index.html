@@ -63,17 +63,18 @@
         <h2 id="cast-title">在籍キャスト</h2>
       </div>
       <div class="panel-body">
-        <figure class="photo-gallery">
+        <a class="panel-action" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">ヘブンで最新の在籍写真・プロフィールを見る <svg class="icon"><use href="#i-external"/></svg></a>
+        <figure id="cast-photo-examples" class="photo-gallery">
           <div class="gallery-images">
             <img src="./assets/cast-sample-1.webp" alt="現行サイトのキャスト写真 1" fetchpriority="high" decoding="async">
             <img src="./assets/cast-sample-2.webp" alt="現行サイトのキャスト写真 2" decoding="async">
             <img src="./assets/cast-sample-3.webp" alt="現行サイトのキャスト写真 3" decoding="async">
           </div>
-          <figcaption>現行サイトの掲載写真</figcaption>
+          <figcaption>現行サイトの写真見本</figcaption>
         </figure>
-        <a class="panel-action" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">写真・プロフィールをヘブンで見る <svg class="icon"><use href="#i-external"/></svg></a>
         <div id="cast-grid" class="cast-grid" aria-label="キャスト別のプロフィール"><p class="empty-message">各プロフィールはヘブンの在籍一覧から開けます。</p></div>
         <button id="cast-more" type="button" class="cast-more" aria-controls="cast-grid" aria-expanded="false" hidden>残りのキャストを表示</button>
+        <p id="cast-note" class="cast-note" hidden></p>
       </div>
     </section>
     <section id="diary" class="panel section-diary" aria-labelledby="diary-title">
