@@ -10,7 +10,18 @@
 
 ## シティヘブンの自動連動
 
-出勤情報と写メ日記には、店舗側から受け取ったシティヘブンの公式リンクパーツを使用しています。内容はシティヘブン側から読み込まれます。詳しい情報や、パーツを読み込めない場合の確認先として、各欄に店舗ページへのリンクもあります。[リンクパーツの公式手順](https://www.hgjn-help.com/faq/show/2968?site_domain=Admin_faq)
+出勤情報と写メ日記には、店舗側から受け取ったシティヘブンの公式リンクパーツを使用しています。在籍欄では、開閉パネルから同じ公式パーツで出勤キャストの写真を確認できます。全在籍の写真とプロフィールはシティヘブンの在籍一覧へのリンクから開けます。[リンクパーツの公式手順](https://www.hgjn-help.com/faq/show/2968?site_domain=Admin_faq)
+
+## 在籍一覧リンクの背景
+
+`assets/cast-link-background.webp` は組み込みの画像生成ツールで作成した布地の背景です。
+
+<details>
+<summary>画像生成プロンプト</summary>
+
+> Create a photorealistic abstract editorial texture to sit behind a clickable heading in a Japanese nightlife website. Ultra-wide horizontal composition, 3:1 framing. Deep aubergine, midnight navy, and a narrow sweep of rich magenta light on folded black satin. Keep the left two thirds dark, calm and matte for legible white web text; concentrate the soft folds and light on the far right. Refined photography with subtle textile detail, no glossy 3D look, no contrasty pattern behind text. Only fabric and light. No people, faces, bodies, objects, words, lettering, logos, symbols, or watermark.
+
+</details>
 
 ## 在籍写真をAPIで表示する場合
 
