@@ -4,6 +4,32 @@ const castMore = document.querySelector('#cast-more');
 const castExamples = document.querySelector('#cast-photo-examples');
 const castNote = document.querySelector('#cast-note');
 
+const menuButton = document.querySelector('.menu-trigger');
+const menu = document.querySelector('#site-menu');
+const narrow = window.matchMedia('(max-width: 900px)');
+
+function showMenu(open) {
+  menu.hidden = narrow.matches && !open;
+  menuButton.hidden = !narrow.matches;
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+
+showMenu(false);
+narrow.addEventListener('change', () => showMenu(false));
+menuButton.addEventListener('click', () => {
+  showMenu(menu.hidden);
+  if (!menu.hidden) menu.querySelector('a').focus({ preventScroll: true });
+});
+document.addEventListener('click', (event) => {
+  if (narrow.matches && !menu.hidden && !menuButton.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && narrow.matches && !menu.hidden) {
+    showMenu(false);
+    menuButton.focus();
+  }
+});
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;

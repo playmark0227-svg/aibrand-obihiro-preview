@@ -10,9 +10,9 @@
   <title>アイブランド帯広</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" type="module"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=floral1">
+  <script src="./app.js?v=floral1" type="module"></script>
 </head>
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,104 +22,114 @@
     <symbol id="i-photos" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 16 4-4 3.5 3.5 3-3 5.5 5.5"/></symbol>
     <symbol id="i-diary" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h7m-7 4h7m-7 4h4M4.5 8h2m-2 4h2m-2 4h2"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.5v5m0-9h.02"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-6 6 6-6 6 6"/></symbol>
   </svg>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="masthead" id="top">
     <div class="wrap masthead-inner">
-      <div class="store-heading">
-        <p class="store-type">北海道・帯広市のデリバリーヘルス</p>
-        <h1><span>アイ</span>ブランド帯広</h1>
-      </div>
+      <a class="home" href="#top" aria-label="アイブランド帯広 トップ"><span class="brand" aria-hidden="true"><i>Ai</i>BRAND</span></a>
+      <nav id="site-menu" class="site-nav" aria-label="メインメニュー">
+        <a href="#cast">在籍キャスト</a>
+        <a href="#schedule">出勤表</a>
+        <a href="#diary">写メ日記</a>
+        <a href="#info">料金・店舗情報</a>
+      </nav>
       <div class="store-contact">
-        <a class="header-phone" href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon"><use href="#i-phone"/></svg>090-6358-2385</a>
-        <p class="store-hours">営業時間 <b>11:00〜翌3:00</b></p>
+        <p class="store-hours">営業時間 <span>11:00〜翌3:00</span></p>
+        <a class="header-phone" href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>090-6358-2385</a>
+        <button class="menu-trigger" type="button" aria-label="メニュー" aria-controls="site-menu" aria-expanded="false" hidden>
+          <svg class="icon"><use href="#i-menu"/></svg>
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
       </div>
     </div>
-    <nav id="site-menu" class="site-nav" aria-label="メインメニュー">
-      <div class="wrap nav-layout">
-        <a href="#schedule"><svg class="icon"><use href="#i-dates"/></svg>出勤表</a>
-        <a href="#cast"><svg class="icon"><use href="#i-photos"/></svg>在籍キャスト</a>
-        <a href="#diary"><svg class="icon"><use href="#i-diary"/></svg>写メ日記</a>
-        <a href="#info"><svg class="icon"><use href="#i-info"/></svg>料金・店舗情報</a>
-      </div>
-    </nav>
   </header>
-  <main id="main" class="wrap main-layout">
-    <section id="schedule" class="panel section-schedule" aria-labelledby="schedule-title">
-      <div class="panel-heading">
-        <svg class="icon section-icon"><use href="#i-dates"/></svg>
-        <h2 id="schedule-title">出勤予定</h2>
-      </div>
-      <div class="panel-body schedule-body">
-        <div class="heaven-widget-wrap">
-          <iframe class="heaven-widget" title="アイブランド帯広の出勤情報（シティヘブン）" width="320" height="148" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=13&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
+  <main id="main">
+    <div class="hero">
+      <img src="./assets/cover-anemone.webp" alt="" width="2172" height="724" fetchpriority="high">
+      <h1 class="cover-mark"><span class="brand" aria-hidden="true"><i>Ai</i>BRAND</span><span class="cover-caption">アイブランド帯広</span></h1>
+    </div>
+    <div class="wrap main-layout">
+      <section id="cast" class="section-cast" aria-labelledby="cast-title">
+        <div class="section-heading">
+          <h2 id="cast-title">在籍キャスト</h2>
+          <a class="section-link cast-roster-action" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">ヘブンで在籍写真を見る<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
-        <a class="panel-action" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener">最新の出勤表をヘブンで開く <svg class="icon"><use href="#i-external"/></svg></a>
-      </div>
-    </section>
-    <section id="cast" class="panel section-cast" aria-labelledby="cast-title">
-      <div class="panel-heading">
-        <svg class="icon section-icon"><use href="#i-photos"/></svg>
-        <h2 id="cast-title">在籍キャスト</h2>
-      </div>
-      <div class="panel-body">
-        <a class="panel-action cast-roster-action" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener">ヘブンで最新の在籍写真・プロフィールを見る <svg class="icon"><use href="#i-external"/></svg></a>
-        <details class="cast-heaven-photos">
-          <summary>ヘブン連動の出勤キャスト写真を表示</summary>
-          <div class="cast-heaven-frame">
-            <iframe class="heaven-widget" title="アイブランド帯広の出勤キャスト写真（シティヘブン）" width="320" height="148" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=13&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
-          </div>
-        </details>
         <figure id="cast-photo-examples" class="photo-gallery">
           <div class="gallery-images">
-            <img src="./assets/cast-sample-1.webp" alt="現行サイトのキャスト写真 1" fetchpriority="high" decoding="async">
+            <img src="./assets/cast-sample-1.webp" alt="現行サイトのキャスト写真 1" decoding="async">
             <img src="./assets/cast-sample-3.webp" alt="現行サイトのキャスト写真 2" decoding="async">
           </div>
-          <figcaption>現行サイトの写真見本</figcaption>
+          <figcaption>写真は現行サイトの見本です。</figcaption>
         </figure>
         <div id="cast-grid" class="cast-grid" aria-label="キャスト別のプロフィール"><p class="empty-message">各プロフィールはヘブンの在籍一覧から開けます。</p></div>
         <button id="cast-more" type="button" class="cast-more" aria-controls="cast-grid" aria-expanded="false" hidden>残りのキャストを表示</button>
         <p id="cast-note" class="cast-note" hidden></p>
-      </div>
-    </section>
-    <section id="diary" class="panel section-diary" aria-labelledby="diary-title">
-      <div class="panel-heading">
-        <svg class="icon section-icon"><use href="#i-diary"/></svg>
-        <h2 id="diary-title">写メ日記</h2>
-        <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/diarylist/" target="_blank" rel="noopener">ヘブンの日記一覧 <svg class="icon"><use href="#i-external"/></svg></a>
-      </div>
-      <div class="panel-body">
+        <details class="cast-heaven-photos">
+          <summary>ヘブン連動の出勤キャスト写真</summary>
+          <div class="cast-heaven-frame">
+            <iframe class="heaven-widget" title="アイブランド帯広の出勤キャスト写真（シティヘブン）" width="320" height="148" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=13&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
+          </div>
+        </details>
+      </section>
+      <section id="schedule" class="section-schedule" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <h2 id="schedule-title">出勤予定</h2>
+          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener">ヘブンで出勤表を見る<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+        <div class="heaven-widget-wrap">
+          <iframe class="heaven-widget" title="アイブランド帯広の出勤情報（シティヘブン）" width="320" height="148" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=13&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
+        </div>
+      </section>
+      <section id="diary" class="section-diary" aria-labelledby="diary-title">
+        <div class="section-heading">
+          <h2 id="diary-title">写メ日記</h2>
+          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/diarylist/" target="_blank" rel="noopener">ヘブンの日記一覧<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
         <div class="heaven-widget-wrap">
           <iframe class="heaven-widget" title="アイブランド帯広の写メ日記（シティヘブン）" width="320" height="364" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=2&amp;type=24&amp;limitedKind=0&amp;num=10&amp;color=2&amp;fontsize=12&amp;width=320"></iframe>
         </div>
-      </div>
-    </section>
-    <section id="info" class="panel section-info" aria-labelledby="info-title">
-      <div class="panel-heading">
-        <svg class="icon section-icon"><use href="#i-info"/></svg>
-        <h2 id="info-title">店舗情報</h2>
-        <a class="section-link" href="https://aiburando-obihiro.vercel.app/system" target="_blank" rel="noopener">料金表 <svg class="icon"><use href="#i-external"/></svg></a>
-      </div>
-      <div class="panel-body info-columns">
-        <dl class="info-facts">
-          <div><dt>店名</dt><dd>アイブランド帯広</dd></div>
-          <div><dt>営業時間</dt><dd>11:00〜翌3:00</dd></div>
-          <div><dt>対応エリア</dt><dd>帯広市全域</dd></div>
-        </dl>
-        <a class="info-phone" href="tel:09063582385"><span><svg class="icon"><use href="#i-phone"/></svg> 電話で問い合わせ</span><strong>090-6358-2385</strong></a>
+      </section>
+    </div>
+    <section id="info" class="section-info" aria-labelledby="info-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="info-title">店舗情報</h2>
+          <a class="section-link" href="https://aiburando-obihiro.vercel.app/system" target="_blank" rel="noopener">料金表を見る<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+        <div class="info-columns">
+          <dl class="info-facts">
+            <div><dt>店名</dt><dd>アイブランド帯広</dd></div>
+            <div><dt>業種</dt><dd>デリバリーヘルス</dd></div>
+            <div><dt>営業時間</dt><dd>11:00〜翌3:00</dd></div>
+            <div><dt>対応エリア</dt><dd>北海道帯広市全域</dd></div>
+          </dl>
+          <a class="info-phone" href="tel:09063582385"><span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話で問い合わせ</span><strong>090-6358-2385</strong></a>
+        </div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>18歳未満・高校生の方はご利用いただけません。</p>
-      <div class="footer-links"><a href="https://aiburando-obihiro.vercel.app/terms" target="_blank" rel="noopener">利用規約</a><a href="https://aiburando-obihiro.vercel.app/privacy" target="_blank" rel="noopener">プライバシーポリシー</a><span>デザイン確認用</span></div>
+      <div>
+        <p>18歳未満・高校生の方はご利用いただけません。</p>
+        <div class="footer-links">
+          <a href="https://aiburando-obihiro.vercel.app/terms" target="_blank" rel="noopener">利用規約</a>
+          <a href="https://aiburando-obihiro.vercel.app/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>
+          <span>デザイン確認用</span>
+        </div>
+      </div>
+      <a class="back-top" href="#top" aria-label="ページ上部へ"><svg class="icon"><use href="#i-up"/></svg></a>
     </div>
   </footer>
   <nav class="mobile-actions" aria-label="主なリンク">
-    <a href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-dates"/></svg>ヘブン出勤表</a>
-    <a class="mobile-heaven" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-photos"/></svg>ヘブン在籍写真</a>
-    <a href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon"><use href="#i-phone"/></svg>電話する</a>
+    <a class="mobile-heaven" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girllist/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-photos"/></svg>ヘブン在籍</a>
+    <a href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-dates"/></svg>ヘブン出勤</a>
+    <a href="#diary"><svg class="icon"><use href="#i-diary"/></svg>写メ日記</a>
+    <a href="#info"><svg class="icon"><use href="#i-info"/></svg>料金・店舗</a>
+    <a class="mobile-phone" href="tel:09063582385" aria-label="店舗に電話 090-6358-2385"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
   </nav>
 </body>
 </html>
