@@ -86,8 +86,20 @@ h2 { font: 600 clamp(1.5rem, 2.1vw, 1.94rem)/1.45 var(--serif); letter-spacing: 
 .cast-heaven-photos summary::after { content: '+'; font: 1.3rem/1 var(--roman); }
 .cast-heaven-photos[open] summary::after { content: '−'; }
 .cast-heaven-frame, .heaven-widget-wrap { display: flex; justify-content: center; }
-.cast-heaven-frame { padding-bottom: 18px; }
+.cast-heaven-photos .section-link { justify-content: center; padding-block: 12px; }
 .heaven-widget { display: block; flex: none; border: 0; background: white; }
+.upcoming { margin-top: 24px; }
+.upcoming-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.upcoming-heading h3 { font: 600 1.12rem/1.6 var(--serif); letter-spacing: .04em; margin: 0; }
+.upcoming-heading span { color: var(--muted); font-size: .71rem; }
+.upcoming ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.upcoming li { border-top: 1px solid var(--line); }
+.upcoming li a {
+  display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 6px; align-items: center;
+  min-height: 46px; font-size: .84rem; font-variant-numeric: tabular-nums;
+}
+.upcoming li span { font: 500 1.06rem/1.5 var(--serif); letter-spacing: .04em; }
+.upcoming li .icon { width: 17px; color: var(--accent); }
 .section-diary { border-top: 1px solid var(--line); padding-top: 28px; }
 @media (min-width: 1060px) {
   .heaven-widget-wrap .heaven-widget { zoom: 1.1; }
@@ -112,7 +124,7 @@ h2 { font: 600 clamp(1.5rem, 2.1vw, 1.94rem)/1.45 var(--serif); letter-spacing: 
 .back-top { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid #a19bb1; }
 .back-top .icon { stroke-width: 1.2; }
 @media (hover: hover) {
-  .site-nav a:hover, .section-link:hover, .cast-entry:hover, .cast-entry:hover .cast-action,
+  .site-nav a:hover, .section-link:hover, .upcoming a:hover, .cast-entry:hover, .cast-entry:hover .cast-action,
   .cast-heaven-photos summary:hover, .cast-more:hover { color: var(--accent); }
   .cast-more:hover { border-color: var(--accent); }
   .header-phone:hover, .info-phone:hover { background: var(--accent-hover); }
@@ -179,6 +191,9 @@ h2 { font: 600 clamp(1.5rem, 2.1vw, 1.94rem)/1.45 var(--serif); letter-spacing: 
   .cast-heaven-photos { margin-top: 16px; }
   .section-schedule, .section-diary, .section-info { padding-block: 26px 34px; border: 0; }
   .section-schedule { margin-inline: -16px; padding-inline: 16px; background: var(--paper); }
+  .upcoming li { border-color: #ded9e6; }
+  .upcoming li a { font-size: .79rem; }
+  .cast-heaven-photos summary { padding-inline: 12px; font-size: .78rem; }
   .info-columns { display: block; }
   .info-facts > div { font-size: .87rem; }
   .info-facts dt { width: 95px; }

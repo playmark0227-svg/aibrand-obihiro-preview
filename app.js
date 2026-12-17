@@ -30,6 +30,37 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Heaven's dispatch listings roll over at 06:00 JST. The weekly notes are
+// a dated manual check. On the day itself only Heaven supplies the schedule.
+const upcoming = document.querySelector('.upcoming');
+const dayLength = 24 * 60 * 60 * 1000;
+const boundary = Date.parse('1970-01-01T06:00:00+09:00');
+let currentDay;
+let rolloverTimer;
+
+function updateSchedule() {
+  const now = Date.now();
+  const dayStart = now - (now - boundary) % dayLength;
+  if (currentDay !== undefined && currentDay !== dayStart) {
+    for (const frame of document.querySelectorAll('#schedule iframe, .cast-heaven-frame iframe')) {
+      frame.src = frame.src;
+    }
+  }
+  currentDay = dayStart;
+  for (const row of upcoming.querySelectorAll('li')) {
+    const date = row.querySelector('time').dateTime;
+    row.hidden = !(Date.parse(date + 'T06:00:00+09:00') > now);
+  }
+  upcoming.hidden = !upcoming.querySelector('li:not([hidden])');
+  clearTimeout(rolloverTimer);
+  rolloverTimer = setTimeout(updateSchedule, dayStart + dayLength - now);
+}
+
+updateSchedule();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateSchedule();
+});
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;

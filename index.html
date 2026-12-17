@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=floral1">
-  <script src="./app.js?v=floral1" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=shifts2">
+  <script src="./app.js?v=shifts2" type="module"></script>
 </head>
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -68,19 +68,31 @@
         <button id="cast-more" type="button" class="cast-more" aria-controls="cast-grid" aria-expanded="false" hidden>残りのキャストを表示</button>
         <p id="cast-note" class="cast-note" hidden></p>
         <details class="cast-heaven-photos">
-          <summary>ヘブン連動の出勤キャスト写真</summary>
+          <summary>本日の出勤キャスト写真（ヘブン連動）</summary>
           <div class="cast-heaven-frame">
-            <iframe class="heaven-widget" title="アイブランド帯広の出勤キャスト写真（シティヘブン）" width="320" height="148" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=13&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
+            <iframe class="heaven-widget" title="アイブランド帯広の出勤キャスト写真（シティヘブン）" width="320" height="151" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=11&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
           </div>
+          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener">ヘブンの週間出勤表<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </details>
       </section>
       <section id="schedule" class="section-schedule" aria-labelledby="schedule-title">
         <div class="section-heading">
-          <h2 id="schedule-title">出勤予定</h2>
-          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener">ヘブンで出勤表を見る<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <h2 id="schedule-title">本日の出勤</h2>
+          <a class="section-link" href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/attend/" target="_blank" rel="noopener">ヘブンの週間出勤表<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
         <div class="heaven-widget-wrap">
-          <iframe class="heaven-widget" title="アイブランド帯広の出勤情報（シティヘブン）" width="320" height="148" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=13&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
+          <iframe class="heaven-widget" title="アイブランド帯広の出勤情報（シティヘブン）" width="320" height="151" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://blogparts.cityheaven.net/widget/?shopId=1010056605&amp;mode=6&amp;type=11&amp;limitedKind=&amp;num=15&amp;col=3&amp;color=2&amp;fontsize=12&amp;width=320&amp;dialog_min=1"></iframe>
+        </div>
+        <div class="upcoming" hidden>
+          <div class="upcoming-heading">
+            <h3>今後の出勤予定</h3>
+            <span><time datetime="2026-12-17">12/17</time> ヘブン確認分</span>
+          </div>
+          <ul>
+            <li><a href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-62591453/" target="_blank" rel="noopener"><time datetime="2026-12-19">12/19（土）</time><span>みう</span>17:00〜22:00<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+            <li><a href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-62591453/" target="_blank" rel="noopener"><time datetime="2026-12-20">12/20（日）</time><span>みう</span>17:00〜22:00<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+            <li><a href="https://www.cityheaven.net/hokkaido/A0108/A010801/ibrand/girlid-62591453/" target="_blank" rel="noopener"><time datetime="2026-12-21">12/21（月）</time><span>みう</span>17:00〜22:00<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          </ul>
         </div>
       </section>
       <section id="diary" class="section-diary" aria-labelledby="diary-title">
